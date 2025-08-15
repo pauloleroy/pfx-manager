@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+.env/
+
+# JSON de senhas
+senhas.json
+
+# Configuração sensível
+config.json
+
+# Certificados PFX
+*.pfx
+
+# Logs de erros
+logs/
+
+# Planilha gerada
+certificados.xlsx
+
+# Scripts auxiliares que geram arquivos sensíveis
+scripts/carregar_files.py
+
+# Cache do Python
+__pycache__/
+*.pyc
