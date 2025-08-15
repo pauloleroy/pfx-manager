@@ -4,33 +4,37 @@ Este projeto automatiza a verificação e notificação de certificados digitais
 
 ## Funcionalidades
 
-1. **Verifica certificados PFX**
-   - Lê todos os certificados de uma pasta configurada.
-   - Extrai Nome, CNPJ/CPF e data de validade.
-   - Gera um Excel (`certificados.xlsx`) com os certificados válidos.
-   - Gera log de erros para:
-     - Arquivos não listados no JSON de senhas.
-     - Senhas `NULL`.
-     - Senhas incorretas ou problemas ao abrir o PFX.
+### Verifica certificados PFX
+- Lê todos os certificados de uma pasta configurada (`PASTA_CERTS` no `config.json`).  
+- Extrai **Nome**, **CNPJ/CPF** e **data de validade**.  
+- Gera um **Excel (`certificados.xlsx`)** com os certificados válidos.  
+- Gera logs na pasta `logs/` para:  
+  - Arquivos não listados no JSON de senhas (`senhas.json`).  
+  - Senhas `NULL`.  
+  - Senhas incorretas ou problemas ao abrir o PFX.
 
-2. **Envia e-mail via Outlook**
-   - Envia relatório com:
-     - Certificados vencidos (apenas nome do arquivo)
-     - Certificados próximos a vencer (nome da empresa, CNPJ/CPF e data de validade)
-   - Utiliza o Outlook instalado no Windows.
+### Envia e-mail via Outlook
+- Envia relatório com:  
+  - Certificados vencidos (apenas o nome do arquivo).  
+  - Certificados próximos a vencer (nome da empresa, CNPJ/CPF e data de validade).  
+- Utiliza o Outlook instalado no Windows.
+
+---
 
 ## Configuração
 
-1. Crie um arquivo `config.json` com suas configurações:
+### `config.json`
+Crie um arquivo `config.json` na raiz do projeto com suas configurações:
 
 ```json
 {
   "EMAIL_DESTINO": "meu_email@exemplo.com",
-  "PASTA_CERTS": "",
-  "ARQUIVO_EXCEL": "certificados.xlsx"
+  "PASTA_CERTS": "C:\\caminho\\para\\certificados"
 }
 
-    Preencha o senhas.json com os arquivos e suas senhas:
+senhas.json
+
+Preencha com os arquivos PFX e suas senhas:
 
 {
   "certificado1.pfx": "senha1",
@@ -42,6 +46,7 @@ Este projeto automatiza a verificação e notificação de certificados digitais
 Instalação
 
 python -m venv venv
+
 # Ativar venv:
 # Windows PowerShell
 .\venv\Scripts\Activate.ps1
@@ -51,19 +56,20 @@ python -m venv venv
 pip install -r requirements.txt
 
 Execução
+1. Gerar Excel e log de certificados:
 
-    Gerar Excel e log de certificados:
+python scripts/verificar_certificados.py
 
-python verifica_certificados.py
+2. Enviar e-mail via Outlook:
 
-    Enviar e-mail via Outlook:
-
-python enviar_certificados.py
+python scripts/enviar_certificados.py
 
 Observações
 
     Certifique-se de que o Outlook esteja instalado e configurado no Windows.
 
-    Todos os arquivos sensíveis (senhas.json, config.json, certificados, logs, Excel) estão no .gitignore.
+    Todos os arquivos sensíveis (senhas.json, config.json, certificados .pfx, logs, Excel) estão no .gitignore.
 
-    Logs e Excel são gerados na mesma pasta do projeto.
+    Logs e Excel são gerados na raiz do projeto e na pasta logs/.
+
+    Os scripts principais estão dentro da pasta scripts/.
