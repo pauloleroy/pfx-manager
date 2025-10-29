@@ -23,3 +23,5 @@ scripts/carregar_files.py
 # Cache do Python
 __pycache__/
 *.pyc
+
+runprogram.bat
